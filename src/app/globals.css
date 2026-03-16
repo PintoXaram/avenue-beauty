@@ -1,26 +1,144 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ============================================
+   AVENUE BEAUTY STUDIO — Design System
+   Light Mode — Olive / Muted Luxury
+   ============================================ */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Colors — Light Olive Luxury */
+  --color-avenue-black: #FBFCF5;        /* warm ivory bg */
+  --color-avenue-dark: #F0F2E4;          /* olive cream cards */
+  --color-avenue-elevated: #E4E8D4;      /* elevated surfaces */
+  --color-avenue-subtle: #C5CCAB;        /* subtle accents */
+  --color-avenue-gold: #808A3B;          /* olive primary */
+  --color-avenue-gold-light: #96A24A;    /* olive hover */
+  --color-avenue-gold-muted: #5C6B2F;    /* dark olive */
+  --color-avenue-bronze: #6E7A3A;        /* mid olive */
+  --color-avenue-cream: #2C3318;         /* dark text */
+  --color-avenue-muted: #5A6148;         /* muted text */
+  --color-avenue-faded: #7D856D;         /* faded text */
+  --color-avenue-border: #D4D9C2;        /* light borders */
+
+  /* Fonts */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Libre Franklin", "Helvetica Neue", sans-serif;
+  --font-accent: "Italiana", Georgia, serif;
+
+  /* Animations */
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-line-grow: line-grow 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-text-reveal: text-reveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-shimmer: shimmer 3s linear infinite;
+  --animate-pulse-gold: pulse-olive 2s ease-in-out infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes line-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes text-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-olive {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(128, 138, 59, 0.3); }
+  50% { box-shadow: 0 0 20px 4px rgba(128, 138, 59, 0.15); }
+}
+
+@keyframes float-particle {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0;
+  }
+  10% { opacity: 0.3; }
+  50% {
+    transform: translate(30px, -80px) scale(1.5);
+    opacity: 0.15;
+  }
+  90% { opacity: 0.3; }
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes splitReveal {
+  from {
+    opacity: 0;
+    transform: translateY(100%) rotateX(-40deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
   }
 }
 
+@keyframes ambientShift {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.1) translate(2%, -2%); }
+}
+
+@keyframes scrollPulse {
+  0% { height: 0; top: 0; }
+  50% { height: 100%; top: 0; }
+  51% { height: 100%; top: 0; }
+  100% { height: 0; top: 100%; }
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #FBFCF5;
+  color: #2C3318;
+  font-family: "Libre Franklin", "Helvetica Neue", sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(128, 138, 59, 0.25);
+  color: #2C3318;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FBFCF5;
+}
+::-webkit-scrollbar-thumb {
+  background: #C5CCAB;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #808A3B;
+}
+
+/* Hide scrollbar for horizontal gallery */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Custom cursor — hide default on hover devices */
+@media (hover: hover) {
+  * { cursor: none !important; }
 }
